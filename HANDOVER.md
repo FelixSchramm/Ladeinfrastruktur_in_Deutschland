@@ -1,7 +1,7 @@
 ---
-next_role: WORKER
+next_role: REVIEWER
 current_issue: 24
-current_pr: null
+current_pr: 164
 integration_branch: agents/kpis-and-tests
 issues: [24, 18, 27, 22, 20, 21, 23]
 ---
@@ -17,15 +17,16 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 
 ## In progress
 
-- (nothing)
+- Issue **#24** — PR #164 (`issue-24-kpis-zweite-reihe` -> `agents/kpis-and-tests`): second KPI row (8 tiles) and `tests/test_kpis.py`.
 
 ## Next step
 
-- Start with issue **#24** as `WORKER`.
+- Review and merge PR **#164** for issue **#24** as `REVIEWER`, then close #24 manually.
 
 ## Open questions / decisions taken
 
-- <Record any environment constraints or conservative assumptions taken during autonomous sessions.>
+- No `.env` / R2 credentials are present in the worktree, so verification ran via Streamlit `AppTest.from_function` on synthetic DataFrames instead of `AppTest.from_file('01_app/app.py')` against live R2 data.
+- `gh issue view 24` without `--json` fails on this `gh` version due to deprecated `projectCards`; use `gh issue view <n> --json ...`.
 
 ## Known pitfalls
 
