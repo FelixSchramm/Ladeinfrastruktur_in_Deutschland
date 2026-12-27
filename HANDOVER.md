@@ -1,7 +1,7 @@
 ---
-next_role: WORKER
+next_role: REVIEWER
 current_issue: 21
-current_pr: null
+current_pr: 170
 integration_branch: agents/kpis-and-tests
 issues: [24, 18, 27, 22, 20, 21, 23]
 ---
@@ -21,11 +21,11 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 
 ## In progress
 
-- None.
+- Issue **#21** — PR #170 open (`issue-21-filters-tests` -> `agents/kpis-and-tests`): 13 offline unit tests in `tests/test_filters.py` for `apply_filters`, `apply_filters_for_map`, and `_apply_selection`.
 
 ## Next step
 
-- Implement issue **#21** (`test: Tests für 01_app/filters.py`) as `WORKER`.
+- Review and merge PR #170 for issue **#21** as `REVIEWER`.
 
 ## Open questions / decisions taken
 

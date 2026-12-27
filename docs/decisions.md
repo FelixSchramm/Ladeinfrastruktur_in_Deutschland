@@ -8,3 +8,4 @@ One-line settled decisions from autonomous relay sessions.
 - #18: Keep `"."` in `pythonpath` and `"etl/afir/tests"` in `testpaths` alongside `"01_app"` and `"scripts"` so both `etl.*` packages and `scripts/` shims remain importable.
 - #27: Track pre-existing `build_target()` zero-connector `KeyError: 'Inbetriebnahmedatum'` as follow-up issue #167 instead of modifying production code inside the test PR.
 - #22: Assert `_leistungskategorie` against literal kW values and imported `config` category constants (`KAT_HPC`, `KAT_SCHNELL`, `KAT_NORMAL`) to catch threshold-constant regressions without coupling to label strings.
+- #21: Test `01_app/filters.py::_apply_selection` (exact multiselect with `.str.strip()`) instead of the stale `_apply_search` referenced in the issue/plan, leaving `01_app/filters.py` untouched.
