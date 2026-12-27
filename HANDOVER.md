@@ -1,7 +1,7 @@
 ---
-next_role: WORKER
+next_role: REVIEWER
 current_issue: 23
-current_pr: null
+current_pr: 171
 integration_branch: agents/kpis-and-tests
 issues: [24, 18, 27, 22, 20, 21, 23]
 ---
@@ -22,11 +22,11 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 
 ## In progress
 
-- None.
+- Issue **#23** — PR #171 open (`issue-23-app-smoke-test`): `tests/test_smoke.py` (3 offline `AppTest.from_file` tests with stubbed `_read_r2_parquet` + 1 `skipif`-guarded live R2 test; `63 passed, 1 skipped`, `ruff` + `black` clean).
 
 ## Next step
 
-- Implement issue **#23** (`test: Smoke-Test der App via Streamlit AppTest`) as `WORKER`.
+- Review and merge PR #171 (issue **#23**) as `REVIEWER`.
 
 ## Open questions / decisions taken
 
