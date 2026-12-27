@@ -147,17 +147,24 @@ def test_apply_filters_for_map_applies_year_category_and_selection(sample_df):
     :param sample_df: fixture DataFrame
     :return: None
     """
-    result = apply_filters_for_map(
-        sample_df,
-        make_filters(
-            bundeslaender=["Bayern"],
-            jahre=(2020, 2024),
-            leistungstypen=[KAT_HPC],
-            betreiber=["Stadtwerke"],
-        ),
+    # Check each condition independently so dropping any single filter fails.
+    by_year = apply_filters_for_map(
+        sample_df, make_filters(bundeslaender=["Bayern"], jahre=(2020, 2022))
     )
-    assert result["Bundesland"].tolist() == ["Hessen"]
-    assert result["KreisKreisfreieStadt"].tolist() == ["Kassel"]
+    assert sorted(by_year["Jahr"].tolist()) == [2020, 2022]
+
+    by_category = apply_filters_for_map(
+        sample_df, make_filters(bundeslaender=["Bayern"], leistungstypen=[KAT_HPC])
+    )
+    assert sorted(by_category["KreisKreisfreieStadt"].tolist()) == ["Kassel", "München"]
+
+    by_selection = apply_filters_for_map(
+        sample_df, make_filters(bundeslaender=["Bayern"], betreiber=["EnBW"])
+    )
+    assert sorted(by_selection["KreisKreisfreieStadt"].tolist()) == [
+        "Frankfurt am Main",
+        "München",
+    ]
 
 
 def test_apply_selection_kreise_multiselect(sample_df):
