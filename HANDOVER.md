@@ -1,7 +1,7 @@
 ---
-next_role: REVIEWER
-current_issue: 23
-current_pr: 171
+next_role: DONE
+current_issue: null
+current_pr: null
 integration_branch: agents/kpis-and-tests
 issues: [24, 18, 27, 22, 20, 21, 23]
 ---
@@ -19,14 +19,15 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 - Issue **#22** — PR #168 merged (`0027c15`) and closed: parametrized threshold/range tests (9 cases) and NaN documentation test for `01_app/data_loading.py::_leistungskategorie` added to `tests/test_data_loading.py`.
 - Issue **#20** — PR #169 merged (`43da5ef`) and closed: offline unit tests for `scripts/update_kba_data.py::transform` in `tests/test_update_kba_data.py` (7 functions / 14 cases, `black` + `ruff` clean).
 - Issue **#21** — PR #170 merged (`2e18b06`) and closed: 13 offline unit tests in `tests/test_filters.py` for `apply_filters`, `apply_filters_for_map`, and `_apply_selection` (review fix `c7301cd` strengthened independent map-filter assertions; `black` + `ruff` clean).
+- Issue **#23** — PR #171 merged (`14dfdc4`) and closed: `tests/test_smoke.py` (3 offline `AppTest.from_file` tests with stubbed `_read_r2_parquet` + 1 `skipif`-guarded live R2 test; review fix `c4ee368` asserts no warnings on the happy-path smoke run; `63 passed, 1 skipped`, `ruff` + `black` clean).
 
 ## In progress
 
-- Issue **#23** — PR #171 open (`issue-23-app-smoke-test`): `tests/test_smoke.py` (3 offline `AppTest.from_file` tests with stubbed `_read_r2_parquet` + 1 `skipif`-guarded live R2 test; `63 passed, 1 skipped`, `ruff` + `black` clean).
+- None.
 
 ## Next step
 
-- Review and merge PR #171 (issue **#23**) as `REVIEWER`.
+- Queue complete (`[24, 18, 27, 22, 20, 21, 23]` all merged and closed). Ready for manual integration of `agents/kpis-and-tests`.
 
 ## Open questions / decisions taken
 
