@@ -6,3 +6,4 @@ One-line settled decisions from autonomous relay sessions.
 - #24: Format `_de_dec` with German thousands dot and decimal comma and reuse it for `Gesamtleistung`.
 - #18: Keep `pythonpath = ["01_app", ".", "scripts"]` and `testpaths = ["tests", "etl/afir/tests"]` so `01_app`, `scripts/` shims (aliasing `etl.*`), and `etl.*` imports all resolve offline.
 - #18: Keep `"."` in `pythonpath` and `"etl/afir/tests"` in `testpaths` alongside `"01_app"` and `"scripts"` so both `etl.*` packages and `scripts/` shims remain importable.
+- #27: Track pre-existing `build_target()` zero-connector `KeyError: 'Inbetriebnahmedatum'` as follow-up issue #167 instead of modifying production code inside the test PR.
