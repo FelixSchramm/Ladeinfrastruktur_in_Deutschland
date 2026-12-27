@@ -1,7 +1,7 @@
 ---
-next_role: WORKER
+next_role: REVIEWER
 current_issue: 18
-current_pr: null
+current_pr: 165
 integration_branch: agents/kpis-and-tests
 issues: [24, 18, 27, 22, 20, 21, 23]
 ---
@@ -17,11 +17,11 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 
 ## In progress
 
-- (none)
+- Issue **#18** — PR #165 open (`issue-18-pytest-setup` -> `agents/kpis-and-tests`): `pythonpath` updated with `"scripts"`, `tests/__init__.py` and `tests/test_setup_sanity.py` added.
 
 ## Next step
 
-- Implement issue **#18** as `WORKER` on a new feature branch targeting `agents/kpis-and-tests`.
+- Review and merge PR #165 as `REVIEWER`, close issue **#18**, then queue **#27**.
 
 ## Open questions / decisions taken
 
