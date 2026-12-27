@@ -148,6 +148,7 @@ def test_app_runs_without_exception_with_synthetic_data(monkeypatch):
 
     assert not at.exception, at.exception
     assert not at.error, at.error
+    assert not at.warning, at.warning
     assert [t.value for t in at.title] == ["Ladeinfrastruktur in Deutschland"]
     assert len(at.metric) == 8
     assert [tab.label for tab in at.tabs] == [
