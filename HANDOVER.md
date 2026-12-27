@@ -1,7 +1,7 @@
 ---
-next_role: REVIEWER
-current_issue: 22
-current_pr: 168
+next_role: WORKER
+current_issue: 20
+current_pr: null
 integration_branch: agents/kpis-and-tests
 issues: [24, 18, 27, 22, 20, 21, 23]
 ---
@@ -16,14 +16,15 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 - Issue **#24** — PR #164 merged (`737460e`) and closed: second KPI row (8 tiles) in `01_app/sections/kpis.py` and `tests/test_kpis.py`.
 - Issue **#18** — PR #165 merged (`bebddb7`) and closed: `pythonpath` updated with `"scripts"`, `tests/__init__.py` and `tests/test_setup_sanity.py` added.
 - Issue **#27** — PR #166 merged (`0b2b280`) and closed: 16 offline unit tests for `etl/bnetza/update_data_official.py` in `tests/test_update_data_official.py`; follow-up #167 opened for pre-existing empty-payload `KeyError` in `build_target()`.
+- Issue **#22** — PR #168 merged (`0027c15`) and closed: parametrized threshold/range tests (9 cases) and NaN documentation test for `01_app/data_loading.py::_leistungskategorie` added to `tests/test_data_loading.py`.
 
 ## In progress
 
-- Issue **#22** — PR #168 (`issue-22-data-loading-tests`) open: parametrized boundary tests (HPC >= 150 inclusive, Schnell > 22 exclusive, Normal 0/11/22) and NaN documentation test for `01_app/data_loading.py::_leistungskategorie` added to `tests/test_data_loading.py`.
+- None.
 
 ## Next step
 
-- Review and merge PR #168 for issue **#22** as `REVIEWER`.
+- Implement issue **#20** (`test: Tests für scripts/update_kba_data.py::transform`) as `WORKER`.
 
 ## Open questions / decisions taken
 
