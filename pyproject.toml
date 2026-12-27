@@ -25,7 +25,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["01_app", "."]
+pythonpath = ["01_app", ".", "scripts"]
 testpaths = ["tests", "etl/afir/tests"]
 
 # Lint scope: only the AFIR pipeline built by the agent relay. Older code is
