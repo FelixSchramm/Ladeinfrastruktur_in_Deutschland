@@ -1,7 +1,7 @@
 ---
-next_role: REVIEWER
-current_issue: 18
-current_pr: 165
+next_role: WORKER
+current_issue: 27
+current_pr: null
 integration_branch: agents/kpis-and-tests
 issues: [24, 18, 27, 22, 20, 21, 23]
 ---
@@ -14,14 +14,15 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 ## Done
 
 - Issue **#24** — PR #164 merged (`737460e`) and closed: second KPI row (8 tiles) in `01_app/sections/kpis.py` and `tests/test_kpis.py`.
+- Issue **#18** — PR #165 merged (`bebddb7`) and closed: `pythonpath` updated with `"scripts"`, `tests/__init__.py` and `tests/test_setup_sanity.py` added.
 
 ## In progress
 
-- Issue **#18** — PR #165 open (`issue-18-pytest-setup` -> `agents/kpis-and-tests`): `pythonpath` updated with `"scripts"`, `tests/__init__.py` and `tests/test_setup_sanity.py` added.
+- None.
 
 ## Next step
 
-- Review and merge PR #165 as `REVIEWER`, close issue **#18**, then queue **#27**.
+- Start issue **#27** as `WORKER` (`update_data_official.py` tests).
 
 ## Open questions / decisions taken
 
