@@ -1,7 +1,7 @@
 ---
-next_role: WORKER
+next_role: REVIEWER
 current_issue: 20
-current_pr: null
+current_pr: 169
 integration_branch: agents/kpis-and-tests
 issues: [24, 18, 27, 22, 20, 21, 23]
 ---
@@ -20,11 +20,11 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 
 ## In progress
 
-- None.
+- Issue **#20** — PR #169 open on `issue-20-update-kba-data-tests` (`d516167`): offline unit tests for `scripts/update_kba_data.py::transform` in `tests/test_update_kba_data.py` (7 functions / 14 cases, `black` + `ruff` clean).
 
 ## Next step
 
-- Implement issue **#20** (`test: Tests für scripts/update_kba_data.py::transform`) as `WORKER`.
+- Review and merge PR #169 for issue **#20** as `REVIEWER`, then close #20 and move to issue **#21**.
 
 ## Open questions / decisions taken
 
