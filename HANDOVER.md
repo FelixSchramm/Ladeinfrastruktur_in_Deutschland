@@ -1,7 +1,7 @@
 ---
-next_role: REVIEWER
-current_issue: 24
-current_pr: 164
+next_role: WORKER
+current_issue: 18
+current_pr: null
 integration_branch: agents/kpis-and-tests
 issues: [24, 18, 27, 22, 20, 21, 23]
 ---
@@ -13,20 +13,20 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 
 ## Done
 
-- (nothing yet — relay initialized)
+- Issue **#24** — PR #164 merged (`737460e`) and closed: second KPI row (8 tiles) in `01_app/sections/kpis.py` and `tests/test_kpis.py`.
 
 ## In progress
 
-- Issue **#24** — PR #164 (`issue-24-kpis-zweite-reihe` -> `agents/kpis-and-tests`): second KPI row (8 tiles) and `tests/test_kpis.py`.
+- (none)
 
 ## Next step
 
-- Review and merge PR **#164** for issue **#24** as `REVIEWER`, then close #24 manually.
+- Implement issue **#18** as `WORKER` on a new feature branch targeting `agents/kpis-and-tests`.
 
 ## Open questions / decisions taken
 
-- No `.env` / R2 credentials are present in the worktree, so verification ran via Streamlit `AppTest.from_function` on synthetic DataFrames instead of `AppTest.from_file('01_app/app.py')` against live R2 data.
-- `gh issue view 24` without `--json` fails on this `gh` version due to deprecated `projectCards`; use `gh issue view <n> --json ...`.
+- No `.env` / R2 credentials are present in the worktree; Streamlit UI verification uses `AppTest.from_function` on synthetic DataFrames instead of live R2 data.
+- `gh issue view <n>` without `--json` fails on this `gh` version due to deprecated `projectCards`; use `gh issue view <n> --json ...`.
 
 ## Known pitfalls
 
