@@ -1,7 +1,7 @@
 ---
-next_role: WORKER
+next_role: REVIEWER
 current_issue: 22
-current_pr: null
+current_pr: 168
 integration_branch: agents/kpis-and-tests
 issues: [24, 18, 27, 22, 20, 21, 23]
 ---
@@ -19,11 +19,11 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 
 ## In progress
 
-- None.
+- Issue **#22** — PR #168 (`issue-22-data-loading-tests`) open: parametrized boundary tests (HPC >= 150 inclusive, Schnell > 22 exclusive, Normal 0/11/22) and NaN documentation test for `01_app/data_loading.py::_leistungskategorie` added to `tests/test_data_loading.py`.
 
 ## Next step
 
-- Start issue **#22** (`test: Tests für 01_app/data_loading.py::_leistungskategorie`) as `WORKER`.
+- Review and merge PR #168 for issue **#22** as `REVIEWER`.
 
 ## Open questions / decisions taken
 
