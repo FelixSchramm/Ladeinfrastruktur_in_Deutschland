@@ -1,7 +1,7 @@
 ---
-next_role: REVIEWER
-current_issue: 21
-current_pr: 170
+next_role: WORKER
+current_issue: 23
+current_pr: null
 integration_branch: agents/kpis-and-tests
 issues: [24, 18, 27, 22, 20, 21, 23]
 ---
@@ -18,14 +18,15 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 - Issue **#27** — PR #166 merged (`0b2b280`) and closed: 16 offline unit tests for `etl/bnetza/update_data_official.py` in `tests/test_update_data_official.py`; follow-up #167 opened for pre-existing empty-payload `KeyError` in `build_target()`.
 - Issue **#22** — PR #168 merged (`0027c15`) and closed: parametrized threshold/range tests (9 cases) and NaN documentation test for `01_app/data_loading.py::_leistungskategorie` added to `tests/test_data_loading.py`.
 - Issue **#20** — PR #169 merged (`43da5ef`) and closed: offline unit tests for `scripts/update_kba_data.py::transform` in `tests/test_update_kba_data.py` (7 functions / 14 cases, `black` + `ruff` clean).
+- Issue **#21** — PR #170 merged (`2e18b06`) and closed: 13 offline unit tests in `tests/test_filters.py` for `apply_filters`, `apply_filters_for_map`, and `_apply_selection` (review fix `c7301cd` strengthened independent map-filter assertions; `black` + `ruff` clean).
 
 ## In progress
 
-- Issue **#21** — PR #170 open (`issue-21-filters-tests` -> `agents/kpis-and-tests`): 13 offline unit tests in `tests/test_filters.py` for `apply_filters`, `apply_filters_for_map`, and `_apply_selection`.
+- None.
 
 ## Next step
 
-- Review and merge PR #170 for issue **#21** as `REVIEWER`.
+- Implement issue **#23** (`test: Smoke-Test der App via Streamlit AppTest`) as `WORKER`.
 
 ## Open questions / decisions taken
 
