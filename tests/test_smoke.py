@@ -11,6 +11,10 @@ import data_loading
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 APP = REPO_ROOT / "01_app" / "app.py"
+# AppTest limits wall-clock time, so a busy machine fails a healthy app. The
+# first run also reads the shapefile: about 4 s on an idle Raspberry Pi, more
+# than 30 s under heavy load. The limit only has to catch a hanging app.
+APP_TIMEOUT_SECONDS = 180
 _R2_ENV_VARS = (
     "R2_ENDPOINT",
     "R2_ACCESS_KEY_ID",
@@ -144,7 +148,7 @@ def test_app_runs_without_exception_with_synthetic_data(monkeypatch):
         _make_r2_reader(_sample_charging_df(), _sample_kba_df()),
     )
 
-    at = AppTest.from_file(str(APP), default_timeout=30).run()
+    at = AppTest.from_file(str(APP), default_timeout=APP_TIMEOUT_SECONDS).run()
 
     assert not at.exception, at.exception
     assert not at.error, at.error
@@ -176,7 +180,7 @@ def test_app_filter_rerun_without_exception(monkeypatch):
         _make_r2_reader(_sample_charging_df(), _sample_kba_df()),
     )
 
-    at = AppTest.from_file(str(APP), default_timeout=30).run()
+    at = AppTest.from_file(str(APP), default_timeout=APP_TIMEOUT_SECONDS).run()
     assert not at.exception, at.exception
     unfiltered_lp = {m.label: m.value for m in at.metric}["Ladepunkte"]
     assert unfiltered_lp == "3"
@@ -206,7 +210,7 @@ def test_app_runs_without_geodata_and_kba(monkeypatch, tmp_path):
     data_loading.load_geodata.clear()
 
     try:
-        at = AppTest.from_file(str(APP), default_timeout=30).run()
+        at = AppTest.from_file(str(APP), default_timeout=APP_TIMEOUT_SECONDS).run()
     finally:
         data_loading.load_geodata.clear()
 
@@ -229,7 +233,7 @@ def test_app_runs_against_live_r2(monkeypatch):
     """
     monkeypatch.chdir(REPO_ROOT)
 
-    at = AppTest.from_file(str(APP), default_timeout=30).run()
+    at = AppTest.from_file(str(APP), default_timeout=APP_TIMEOUT_SECONDS).run()
 
     assert not at.exception, at.exception
     assert not at.error, at.error

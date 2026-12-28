@@ -4,6 +4,9 @@ from streamlit.testing.v1 import AppTest
 
 from sections.kpis import _de_dec
 
+# The AppTest default of 3 s is wall-clock time and too tight for a busy machine.
+APP_TIMEOUT_SECONDS = 60
+
 
 def test_de_dec_formatting():
     """:return: None; verifies German decimal comma and thousands separator."""
@@ -35,7 +38,7 @@ def test_render_kpis_shows_eight_tiles_with_expected_values():
         )
         render_kpis(df)
 
-    at = AppTest.from_function(_app).run()
+    at = AppTest.from_function(_app, default_timeout=APP_TIMEOUT_SECONDS).run()
     assert not at.exception, at.exception
 
     metrics = {m.label: m.value for m in at.metric}
@@ -82,7 +85,7 @@ def test_render_kpis_handles_missing_station_ids_and_power():
         with patch("sections.kpis.render_zubau_charts"):
             render_kpis(df)
 
-    at = AppTest.from_function(_app).run()
+    at = AppTest.from_function(_app, default_timeout=APP_TIMEOUT_SECONDS).run()
     assert not at.exception, at.exception
 
     metrics = {m.label: m.value for m in at.metric}
